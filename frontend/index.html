@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFC 2 Restaurant</title>
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #A0522D; /* Sienna */
+            --secondary-color: #D2B48C; /* Tan */
+            --accent-color: #4CAF50; /* Green for highlights */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #f9f9f9;
+            --bg-dark: #222;
+            --font-family-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-family-secondary: 'Georgia', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-primary);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            overflow: hidden; /* Clear floats/prevent content overflow issues */
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family-secondary);
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 15px auto 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--text-light);
+            font-family: var(--font-family-secondary);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            font-weight: bold;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x1080/333/fff?text=UFC+2+Restaurant+Interior') no-repeat center center/cover;
+            color: var(--text-light);
+            text-align: center;
+            padding: 150px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        #home .hero-content {
+            max-width: 800px;
+        }
+
+        #home h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-family: var(--font-family-secondary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #home p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #388E3C; /* Darker green */
+            transform: translateY(-3px);
+            text-decoration: none;
+        }
+
+        /* Menu Section */
+        #menu .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        #menu .menu-categories button {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px 10px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #menu .menu-categories button:hover,
+        #menu .menu-categories button.active {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .menu-item p {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .menu-item .price {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* About Us Section */
+        #about .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        #about .about-text,
+        #about .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        #about .about-text p {
+            text-align: justify;
+        }
+
+        #about .about-image img {
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Gallery Section */
+        #gallery .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        #gallery .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: relative;
+            cursor: pointer;
+        }
+
+        #gallery .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        #gallery .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        #gallery .gallery-item::after {
+            content: 'View';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #gallery .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        #contact .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        #contact .contact-details div {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        #contact .contact-details h3 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        #contact .contact-details p {
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        #contact .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        #contact .contact-form h3 {
+            margin-bottom: 30px;
+        }
+
+        #contact .form-group {
+            margin-bottom: 20px;
+        }
+
+        #contact .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        #contact .form-group input[type="text"],
+        #contact .form-group input[type="email"],
+        #contact .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: var(--font-family-primary);
+        }
+
+        #contact .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        #contact .form-group input[type="submit"] {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: auto;
+            display: block;
+            margin-top: 20px;
+        }
+
+        #contact .form-group input[type="submit"]:hover {
+            background-color: #8B4513; /* Darker primary */
+        }
+
+        .form-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none; /* Hidden by default */
+            text-align: center;
+        }
+
+        .form-message.success {
+            background-color: #D4EDDA;
+            color: #155724;
+            border: 1px solid #C3E6CB;
+        }
+
+        .form-message.error {
+            background-color: #F8D7DA;
+            color: #721C24;
+            border: 1px solid #F5C6CB;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        footer .social-links a {
+            color: var(--text-light);
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 15px 10px 15px;
+            }
+
+            #home h1 {
+                font-size: 3em;
+            }
+
+            #home p {
+                font-size: 1.1em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            #about .about-content {
+                flex-direction: column;
+            }
+
+            #about .about-image {
+                order: -1; /* Image appears above text on mobile */
+            }
+
+            .contact-details {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            nav ul li {
+                margin: 0 10px 10px 10px;
+            }
+
+            #home h1 {
+                font-size: 2.5em;
+            }
+
+            #home p {
+                font-size: 1em;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9em;
+            }
+
+            .menu-categories button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+                margin: 0 5px 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">UFC 2 Restaurant</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="hero-content">
+                <h1>Welcome to UFC 2 Restaurant</h1>
+                <p>Experience the ultimate fusion of flavors and an unforgettable dining journey.</p>
+                <a href="#menu" class="btn">View Our Menu</a>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <h2>Our Delicious Menu</h2>
+
+                <div class="menu-categories">
+                    <button class="menu-category-btn active" data-category="all">All</button>
+                    <button class="menu-category-btn" data-category="appetizers">Appetizers</button>
+                    <button class="menu-category-btn" data-category="main-courses">Main Courses</button>
+                    <button class="menu-category-btn" data-category="desserts">Desserts</button>
+                    <button class="menu-category-btn" data-category="drinks">Drinks</button>
+                </div>
+
+                <div class="menu-grid">
+                    <!-- Appetizers -->
+                    <div class="menu-item" data-category="appetizers">
+                        <img src="https://via.placeholder.com/400x200/A0522D/fff?text=Crispy+Spring+Rolls" alt="Crispy Spring Rolls">
+                        <div class="menu-item-content">
+                            <h3>Crispy Spring Rolls</h3>
+                            <p>Golden-fried spring rolls filled with fresh vegetables and glass noodles.</p>
+                            <span class="price">$8.99</span>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="appetizers">
+                        <img src="https://via.placeholder.com/400x200/A0522D/fff?text=Garlic+Prawns" alt="Garlic Prawns">
+                        <div class="menu-item-content">
+                            <h3>Garlic Prawns</h3>
+                            <p>Succulent prawns sautéed in garlic butter with a hint of chili.</p>
+                            <span class="price">$12.50</span>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="appetizers">
+                        <img src="https://via.placeholder.com/400x200/A0522D/fff?text=Caprese+Skewers" alt="Caprese Skewers">
+                        <div class="menu-item-content">
+                            <h3>Caprese Skewers</h3>
+                            <p>Cherry tomatoes, fresh mozzarella, and basil drizzled with balsamic glaze.</p>
+                            <span class="price">$9.25</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Courses -->
+                    <div class="menu-item" data-category="main-courses">
+                        <img src="https://via.placeholder.com/400x200/D2B48C/333?text=Grilled+Salmon+Fillet" alt="Grilled Salmon Fillet">
+                        <div class="menu-item-content">
+                            <h3>Grilled Salmon Fillet</h3>
+                            <p>Perfectly grilled salmon served with asparagus and lemon-butter sauce.</p>
+                            <span class="price">$24.99</span>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="main-courses">
+                        <img src="https://via.placeholder.com/400x200/D2B48C/333?text=Ribeye+Steak" alt="Ribeye Steak">
+                        <div class="menu-item-content">
+                            <h3>Premium Ribeye Steak</h3>
+                            <p>200g prime ribeye steak cooked to your preference, with mashed potatoes.</p>
+                            <span class="price">$32.00</span>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="main-courses">
+                        <img src="https://via.placeholder.com/400x200/D2B48C/333?text=Vegetable+Curry" alt="Vegetable Curry">
+                        <div class="menu-item-content">
+                            <h3>Authentic Vegetable Curry</h3>
+                            <p>Rich and creamy coconut-based curry with seasonal vegetables, served with rice.</p>
+                            <span class="price">$18.75</span>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="main-courses">
+                        <img src="https://via.placeholder.com/400x200/D2B48C/333?text=Chicken+Alfredo" alt="Chicken Alfredo">
+                        <div class="menu-item-content">
+                            <h3>Creamy Chicken Alfredo</h3>
+                            <p>Fettuccine pasta tossed in a rich Alfredo sauce with tender grilled chicken.</p>
+                            <span class="price">$19.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Desserts -->
+                    <div class="menu-item" data-category="desserts">
+                        <img src="https://via.placeholder.com/400x200/4CAF50/fff?text=Chocolate+Lava+Cake" alt="Chocolate Lava Cake">
+                        <div class="menu-item-content">
+                            <h3>Chocolate Lava Cake</h3>
+                            <p>Warm chocolate cake with a molten center, served with vanilla ice cream.</p>
+                            <span class="price">$9.99</span>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="desserts">
+                        <img src="https://via.placeholder.com/400x200/4CAF50/fff?text=Tiramisu" alt="Tiramisu">
+                        <div class="menu-item-content">
+                            <h3>Classic Tiramisu</h3>
+                            <p>Layers of coffee-soaked ladyfingers, mascarpone cheese, and cocoa.</p>
+                            <span class="price">$8.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Drinks -->
+                    <div class="menu-item" data-category="drinks">
+                        <img src="https://via.placeholder.com/400x200/A0522D/fff?text=Fresh+Orange+Juice" alt="Fresh Orange Juice">
+                        <div class="menu-item-content">
+                            <h3>Fresh Orange Juice</h3>
+                            <p>Freshly squeezed orange juice, a perfect refreshment.</p>
+                            <span class="price">$5.00</span>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-category="drinks">
+                        <img src="https://via.placeholder.com/400x200/A0522D/fff?text=Espresso" alt="Espresso">
+                        <div class="menu-item-content">
+                            <h3>Italian Espresso</h3>
+                            <p>A strong shot of premium Italian espresso.</p>
+                            <span class="price">$3.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About UFC 2 Restaurant</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Welcome to UFC 2 Restaurant, where culinary passion meets exceptional service. Established in 2023, our mission has been to create a dining experience that tantalizes the taste buds and warms the soul. We believe in using only the freshest, locally-sourced ingredients to craft dishes that are both innovative and comforting.</p>
+                        <p>Our chefs, with years of experience in diverse culinary traditions, bring a unique flair to every plate. From classic favorites reimagined to exciting new creations, we strive to offer a menu that caters to every palate. Come and discover why UFC 2 is quickly becoming a beloved culinary destination.</p>
+                        <p>We are committed to providing a memorable atmosphere for families, friends, and special occasions. Our elegant decor, attentive staff, and vibrant ambiance ensure that every visit is a celebration of good food and great company.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://via.placeholder.com/600x400/D2B48C/333?text=Restaurant+Interior" alt="Restaurant Interior">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <h2>Our Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/A0522D/fff?text=Dish+1" alt="Food Dish 1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/D2B48C/333?text=Dish+2" alt="Food Dish 2">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/4CAF50/fff?text=Interior+View+1" alt="Restaurant Interior 1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/A0522D/fff?text=Dish+3" alt="Food Dish 3">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/D2B48C/333?text=Cocktail" alt="Cocktail">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/4CAF50/fff?text=Interior+View+2" alt="Restaurant Interior 2">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/A0522D/fff?text=Chef+Special" alt="Chef Special">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/D2B48C/333?text=Dessert+Platter" alt="Dessert Platter">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x250/4CAF50/fff?text=Outdoor+Seating" alt="Outdoor Seating">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+
+                <div class="contact-details">
+                    <div>
+                        <h3>Location</h3>
+                        <p>123 Flavorful Street</p>
+                        <p>Culinary City, CA 90210</p>
+                    </div>
+                    <div>
+                        <h3>Reservations</h3>
+                        <p>Phone: <a href="tel:+1234567890">(123) 456-7890</a></p>
+                        <p>Email: <a href="mailto:info@ufc2restaurant.com">info@ufc2restaurant.com</a></p>
+                    </div>
+                    <div>
+                        <h3>Hours</h3>
+                        <p>Mon - Fri: 11:00 AM - 10:00 PM</p>
+                        <p>Sat - Sun: 10:00 AM - 11:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message:</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Send Message">
+                        </div>
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 UFC 2 Restaurant. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.271 0-4.192 1.543-4.192 4.615v3.385z"/></svg></a>
+                <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.895-.959-2.173-1.559-3.591-1.559-3.407 0-6.176 2.768-6.176 6.177 0 .484.055.954.144 1.404-5.136-.252-9.68-.96-12.72-4.045-.529.907-.883 1.956-.883 3.221 0 2.15.932 4.041 2.396 5.155-.86-.025-1.672-.266-2.393-.659v.081c0 2.986 2.098 5.485 4.871 6.073-.41.111-.843.17-1.289.17-.315 0-.623-.03-.924-.088.775 2.418 3.013 4.2 5.666 4.249-2.085 1.637-4.717 2.607-7.59 2.607-.492 0-.979-.028-1.46-.085 2.704 1.737 5.929 2.752 9.387 2.752 11.267 0 17.433-9.155 17.433-17.026 0-.261-.006-.522-.019-.781.944-.681 1.761-1.533 2.419-2.506z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.068 1.645.068 4.85 0 3.204-.012 3.584-.068 4.85-.148 3.228-1.669 4.749-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.068-1.645-.068-4.85 0-3.204.012-3.584.068-4.85.148-3.227 1.669-4.748 4.919-4.919 1.266-.057 1.645-.068 4.85-.068zm0-2.163c-3.259 0-3.667.014-4.944.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.277-.073 1.685-.073 4.944s.014 3.668.072 4.944c.2 4.358 2.618 6.78 6.98 6.98 1.277.059 1.685.073 4.944.073s3.668-.014 4.944-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.276.073-1.684.073-4.944s-.014-3.667-.072-4.944c-.2-4.354-2.618-6.782-6.979-6.979-1.276-.06-1.684-.074-4.944-.074zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Menu category filtering
+            const menuItems = document.querySelectorAll('.menu-item');
+            const categoryButtons = document.querySelectorAll('.menu-category-btn');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to the clicked button
+                    button.classList.add('active');
+
+                    const category = button.dataset.category;
+
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.dataset.category === category) {
+                            item.style.display = 'block'; // Show item
+                        } else {
+                            item.style.display = 'none'; // Hide item
+                        }
+                    });
+                });
+            });
+
+            // Contact Form Submission (Client-side only simulation)
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Prevent actual form submission
+
+                // Basic validation
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (name === '' || email === '' || message === '') {
+                    formMessage.textContent = 'Please fill in all fields.';
+                    formMessage.className = 'form-message error';
+                    formMessage.style.display = 'block';
+                    return;
+                }
+
+                // Simulate success as there is no backend
+                formMessage.textContent = 'Thank you for your message! We will get back to you soon.';
+                formMessage.className = 'form-message success';
+                formMessage.style.display = 'block';
+
+                // Clear the form
+                contactForm.reset();
+
+                // Hide message after a few seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
